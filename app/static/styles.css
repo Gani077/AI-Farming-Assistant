@@ -205,30 +205,38 @@ textarea { resize: vertical; }
 
 .home-page, .auth-page { background: #f8f8f5; }
 
-.home-hero {
-  display: grid;
-  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
-  gap: clamp(20px, 4vw, 64px);
-  align-items: center;
-  margin-top: clamp(24px, 4vw, 54px);
+.home-hero { margin-top: clamp(24px, 4vw, 52px); }
+
+.hero-content {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: clamp(18px, 3vw, 30px);
 }
 
 .hero-content h1 {
-  max-width: 13ch;
   margin: 0;
   color: var(--ink);
-  font: 550 clamp(2.4rem, 4.5vw, 4.25rem)/1.06 var(--display);
+  font: 550 clamp(2rem, 4.35vw, 4rem)/1.06 var(--display);
   letter-spacing: -.04em;
   text-wrap: balance;
 }
 
-.hero-content p { max-width: 39ch; margin: 18px 0 24px; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.15rem); }
+.hero-content p {
+  max-width: 56ch;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+}
+
+.hero-content .btn { flex: 0 0 auto; }
 
 .farm-photo {
   width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
+  height: clamp(280px, 34vw, 470px);
   object-fit: cover;
+  object-position: center 46%;
   border-radius: var(--radius);
   background: #efefeb;
 }
@@ -442,8 +450,9 @@ textarea { resize: vertical; }
   .public-header .site-header-inner { grid-template-columns: 1fr auto; }
   .public-header .site-account { grid-column: 2; grid-row: 1; }
   .public-nav { grid-column: 1 / -1; }
-  .home-hero, .feature-grid { grid-template-columns: 1fr; }
-  .home-hero .farm-photo { aspect-ratio: 1.65; }
+  .feature-grid { grid-template-columns: 1fr; }
+  .hero-content { flex-wrap: wrap; align-items: start; }
+  .home-hero .farm-photo { height: auto; aspect-ratio: 3 / 2; }
   .site-header-inner { gap: 8px; }
   .site-nav { gap: 3px; }
   .site-nav a { padding: 8px; }

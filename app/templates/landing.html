@@ -11,17 +11,17 @@
 <body class="home-page">
   {{ navigation(public=true) }}
   <main class="site-shell">
-    <section class="home-hero">
+    <section class="home-hero" aria-labelledby="home-title">
       <div class="hero-content">
-        <h1>Plan and manage your farm</h1>
-        <p>Schedule fieldwork, track supplies and expenses, and use local weather to plan your crops.</p>
-        <div class="hero-actions">
-          {% if session.get('user_id') %}
-            <a class="btn" href="{{ url_for('dashboard') }}">Open dashboard <span aria-hidden="true">→</span></a>
-          {% else %}
-            <a class="btn" href="{{ url_for('login') }}">Get started <span aria-hidden="true">→</span></a>
-          {% endif %}
+        <div>
+          <h1 id="home-title">Plan and manage your farm</h1>
+          <p>Schedule fieldwork, track supplies and expenses, and plan crops around local weather.</p>
         </div>
+        {% if session.get('user_id') %}
+          <a class="btn" href="{{ url_for('dashboard') }}">Open dashboard <span aria-hidden="true">→</span></a>
+        {% else %}
+          <a class="btn" href="{{ url_for('login') }}">Get started <span aria-hidden="true">→</span></a>
+        {% endif %}
       </div>
       <img class="farm-photo" src="{{ url_for('static', filename='rice-terraces.webp') }}" alt="Green rice terraces sweeping across a hillside" width="1200" height="800" fetchpriority="high">
     </section>
