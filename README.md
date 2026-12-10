@@ -123,21 +123,25 @@ AI-Farming-Assistant/
 ---
 ## 📸 Screenshots
 
+### Home Page
+
+![Home](Screenshots/Homepage.png)
+
 ### Login Page
 
-![Login](screenshots/login.png)
+![Login](Screenshots/login.png)
 
 ### Dashboard
 
-![Dashboard](screenshots/dashboard2.png)
+![Dashboard](Screenshots/dashboard.png)
 
 ### Climate Smart Assistant
 
-![Assistant](screenshots/smart_assistant.png)
+![Assistant](Screenshots/Climate-Assistant.png)
 
 ### Marketplace
 
-![Marketplace](screenshots/marketplace.png)
+![Marketplace](Screenshots/marketplace.png)
 
 ---
 
