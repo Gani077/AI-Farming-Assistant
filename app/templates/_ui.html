@@ -1,0 +1,60 @@
+{% macro assets() %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+<link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
+{% endmacro %}
+
+{% macro brand() %}
+<a class="site-brand" href="{{ url_for('home') }}">
+  <span class="brand-mark" aria-hidden="true">🌱</span>
+  <span>AI Farming Assistant</span>
+</a>
+{% endmacro %}
+
+{% macro navigation(public=false) %}
+<header class="site-header">
+  <div class="site-shell site-header-inner">
+    {{ brand() }}
+    {% if not public %}
+      <nav class="site-nav" aria-label="Farm workspace">
+        {% for endpoint, label in [
+          ('dashboard', 'Dashboard'), ('crop_planning_page', 'Crop Planning'),
+          ('climate_smart_assistant', 'Climate Assistant'), ('marketplace_page', 'Marketplace'),
+          ('seasonal_report_page', 'Reports')
+        ] %}
+          <a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+        {% if request.endpoint == 'admin_page' %}
+          <a href="{{ url_for('admin_page') }}" aria-current="page">Admin</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+    {% if session.get('user_id') %}
+      <a class="site-account" href="{{ url_for('dashboard' if public else 'logout') }}">{{ 'Dashboard' if public else 'Sign out' }}</a>
+    {% elif request.endpoint != 'login' %}
+      <a class="site-account" href="{{ url_for('login') }}">Sign in</a>
+    {% endif %}
+  </div>
+</header>
+{% endmacro %}
+
+{% macro page_heading(title, description) %}
+<div class="page-heading">
+  <div>
+    <h1>{{ title }}</h1>
+    <p>{{ description }}</p>
+  </div>
+  {% if caller is defined %}<div class="heading-actions">{{ caller() }}</div>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro flashes() %}
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <ul class="flash-messages" role="status">
+      {% for category, message in messages %}
+        <li data-category="{{ category }}">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+{% endmacro %}

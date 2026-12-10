@@ -1,31 +1,11 @@
+{% from "_ui.html" import assets, navigation, page_heading %}
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Crop Planning & Seasonal Guide — Farm Manager</title>
+  <title>Crop Planning | AI Farming Assistant</title>
   <style>
-    :root{--accent:#2f8f6a;--muted:#666;--success:#27ae60;--warning:#f39c12;--danger:#e74c3c}
-    *{box-sizing:border-box}
-    body{font-family:Inter, system-ui, Arial; margin:0;background:#f4f7f6; color:#0b1320}
-    header{background:linear-gradient(90deg,#ffffffcc, #eaf6f0); padding:18px 22px; display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .brand{display:flex;align-items:center;gap:12px}
-    .logo{width:46px;height:46px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
-    .container{max-width:1400px;margin:20px auto;padding:20px}
-    .card{background:white;border-radius:12px;padding:20px;box-shadow:0 6px 18px rgba(11,19,32,0.06);margin-bottom:20px}
-    .btn{background:var(--accent);color:white;padding:8px 16px;border-radius:8px;border:0;cursor:pointer;text-decoration:none;display:inline-block}
-    .btn-secondary{background:#6c757d;color:white;padding:8px 16px;border-radius:8px;border:0;cursor:pointer;text-decoration:none;display:inline-block}
-    .btn-success{background:var(--success);color:white;padding:8px 16px;border-radius:8px;border:0;cursor:pointer}
-    .btn-warning{background:var(--warning);color:white;padding:8px 16px;border-radius:8px;border:0;cursor:pointer}
-    .btn-danger{background:var(--danger);color:white;padding:8px 16px;border-radius:8px;border:0;cursor:pointer}
-    input,select,textarea{width:100%;padding:8px;border-radius:8px;border:1px solid #e2e8f0;margin-top:6px}
-    label{font-size:13px;color:#223;font-weight:600}
-    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-    .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
-    .grid-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:20px}
-    table{width:100%;border-collapse:collapse;margin-top:12px}
-    th,td{padding:12px;border-bottom:1px solid #eef3f2;text-align:left}
-    th{background:#f8f9fa;font-weight:600}
     .weather-card{background:linear-gradient(135deg, #74b9ff, #0984e3);color:white;padding:20px;border-radius:12px;text-align:center}
     .crop-card{border:2px solid #ddd;border-radius:8px;padding:15px;margin:10px 0;transition:all 0.3s ease}
     .crop-card:hover{border-color:var(--accent);box-shadow:0 4px 12px rgba(47,143,106,0.2)}
@@ -54,33 +34,24 @@
     .calendar-day.maintenance-season{background:#ffeaa7;border-color:#fdcb6e}
     .calendar-day.other-month{color:#ccc;background:#f8f9fa}
     .activity-label{font-size:9px;background:rgba(255,255,255,0.9);border-radius:3px;padding:1px 3px;margin:1px 0;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    @media (max-width:1024px){.grid-4,.grid-3,.grid-2{grid-template-columns:1fr} .container{padding:12px}}
   </style>
+  {{ assets() }}
 </head>
-<body>
-  <header>
-    <div class="brand">
-      <div class="logo">🌾</div>
-      <div>
-        <div style="font-weight:700">Crop Planning & Seasonal Guide</div>
-        <div style="color:var(--muted)">Smart farming decisions with data insights</div>
-      </div>
-    </div>
-    <div style="display:flex;gap:12px;align-items:center">
-      <a href="/dashboard" class="btn-secondary">Back to Dashboard</a>
-      <button id="refreshData" class="btn">Refresh Data</button>
-    </div>
-  </header>
+<body class="workspace planning-page">
+  {{ navigation() }}
 
-  <div class="container">
+  <main class="container">
+    {% call page_heading('Crop Planning', 'Use local weather, crop recommendations, and your farm journal to plan the season.') %}
+      <button id="refreshData" class="btn">Refresh data</button>
+    {% endcall %}
     <!-- Location & Settings -->
     <div class="card">
       <h2 style="margin-top:0">📍 Location & Farm Settings</h2>
       <div class="grid-2">
         <div>
-          <label>Current Location (City Name)</label>
-          <div style="display: flex; gap: 10px; margin-top: 6px;">
-            <input type="text" id="locationInput" placeholder="Enter city name (e.g., Mumbai, Delhi, Bangalore)" style="flex: 1;">
+          <label for="locationInput">Location (city)</label>
+          <div class="field-row">
+            <input type="text" id="locationInput" placeholder="e.g. Mumbai, Delhi, Bangalore" style="flex: 1;">
             <button class="btn" id="updateLocation">Update Location</button>
           </div>
           <div id="currentLocationDisplay" style="margin-top: 8px; padding: 8px; background: #e8f5e8; border-radius: 5px; font-size: 14px;">
@@ -88,7 +59,7 @@
           </div>
         </div>
         <div>
-          <label>Soil Type</label>
+          <label for="soilType">Soil type</label>
           <select id="soilType">
             <option value="alluvial">Alluvial Soil</option>
             <option value="black">Black Soil (Regur)</option>
@@ -120,33 +91,33 @@
           <div style="font-size:24px;margin:10px 0">🌤️</div>
           <div>28°C</div>
           <div style="font-size:12px;margin-top:5px">Partly Cloudy</div>
-          <div style="font-size:12px;color:#b3d9ff">Rain: 20%</div>
+          <div class="forecast-rain">Rain: 20%</div>
         </div>
         <div class="forecast-day weather-card">
           <div style="font-weight:600">Tomorrow</div>
           <div style="font-size:24px;margin:10px 0">🌦️</div>
           <div>26°C</div>
           <div style="font-size:12px;margin-top:5px">Light Rain</div>
-          <div style="font-size:12px;color:#b3d9ff">Rain: 70%</div>
+          <div class="forecast-rain">Rain: 70%</div>
         </div>
         <div class="forecast-day weather-card">
           <div style="font-weight:600">Day 3</div>
           <div style="font-size:24px;margin:10px 0">☀️</div>
           <div>30°C</div>
           <div style="font-size:12px;margin-top:5px">Sunny</div>
-          <div style="font-size:12px;color:#b3d9ff">Rain: 5%</div>
+          <div class="forecast-rain">Rain: 5%</div>
         </div>
         <div class="forecast-day weather-card">
           <div style="font-weight:600">Day 4</div>
           <div style="font-size:24px;margin:10px 0">☀️</div>
           <div>32°C</div>
           <div style="font-size:12px;margin-top:5px">Sunny</div>
-          <div style="font-size:12px;color:#b3d9ff">Rain: 0%</div>
+          <div class="forecast-rain">Rain: 0%</div>
         </div>
       </div>
       <div id="weatherError" style="display: none; padding: 15px; background-color: #fff3cd; border: 1px solid #ffeaa7; border-radius: 5px; color: #856404;">
         <i class="fas fa-exclamation-triangle" style="margin-right: 8px;"></i>
-        <span>Unable to load weather data. Please try again later.</span>
+        <span>Live weather is unavailable. The cards show an example forecast. Try refreshing again later.</span>
       </div>
     </div>
 
@@ -199,7 +170,7 @@
           <div style="display: inline-block; width: 20px; height: 20px; border: 3px solid #f3f3f3; border-top: 3px solid #007bff; border-radius: 50%; animation: spin 1s linear infinite;"></div>
           <p style="margin-top: 10px;">Fetching market data...</p>
         </div>
-        <div id="marketInsights">
+        <div id="marketInsights" class="table-scroll" tabindex="0" role="region" aria-label="Market price estimates">
           <table id="marketTable">
             <thead>
               <tr><th>Crop</th><th>Current Price</th><th>Trend</th><th>Demand</th></tr>
@@ -229,13 +200,13 @@
     <!-- Smart Crop Calendar -->
     <div class="card">
       <h3 style="margin-top:0">📅 Smart Crop Calendar</h3>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px">
-        <div style="display:flex;align-items:center;gap:10px">
+      <div class="panel-heading calendar-toolbar">
+        <div class="toolbar">
           <button class="btn-secondary" id="prevMonth">← Previous</button>
-          <span id="currentMonthYear" style="margin:0 15px;font-weight:600;min-width:160px;text-align:center">September 2025</span>
+          <span id="currentMonthYear" class="calendar-month">September 2025</span>
           <button class="btn-secondary" id="nextMonth">Next →</button>
         </div>
-        <div style="display:flex;gap:10px;align-items:center">
+        <div class="toolbar" aria-label="Calendar legend">
           <span style="background:#d1f2eb;padding:5px 10px;border-radius:5px;font-size:12px;color:#27ae60;border:1px solid #27ae60">🌱 Planting</span>
           <span style="background:#d4edda;padding:5px 10px;border-radius:5px;font-size:12px;color:#155724;border:1px solid var(--success)">🌾 Harvest</span>
           <span style="background:#ffeaa7;padding:5px 10px;border-radius:5px;font-size:12px;color:#6c757d;border:1px solid #fdcb6e">🚜 Maintenance</span>
@@ -260,7 +231,7 @@
       
       <div id="calendarLegend" style="margin-top:15px;padding:15px;background:#f8f9fa;border-radius:8px">
         <h4 style="margin:0 0 10px 0">📋 Current Month Activities for Top Crops</h4>
-        <div id="cropActivities" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+        <div id="cropActivities" class="grid-3">
           <!-- Crop-specific activities will be shown here -->
           <div style="padding:8px;background:white;border-radius:5px;border-left:3px solid var(--success)">
             <strong>Loading crop calendar...</strong>
@@ -301,8 +272,8 @@
         <h3 style="margin-top:0">📖 Farming Journal</h3>
         <div style="margin-bottom:15px">
           <label>Add New Activity</label>
-          <div style="display:flex;gap:10px;margin-top:10px">
-            <select id="activityType" style="width:auto">
+          <div class="field-row">
+            <select id="activityType" aria-label="Activity type">
               <option value="planting">Planting</option>
               <option value="watering">Watering</option>
               <option value="fertilizing">Fertilizing</option>
@@ -310,8 +281,8 @@
               <option value="harvesting">Harvesting</option>
               <option value="soil-prep">Soil Preparation</option>
             </select>
-            <input type="text" id="activityNote" placeholder="Activity details..." style="flex:1">
-            <button class="btn-success" id="addActivity">Add</button>
+            <input type="text" id="activityNote" aria-label="Activity details" placeholder="Activity details..." style="flex:1">
+            <button class="btn" id="addActivity">Add</button>
           </div>
         </div>
         
@@ -366,7 +337,7 @@
         <span>Alert system temporarily unavailable. Showing basic farming alerts instead.</span>
       </div>
     </div>
-  </div>
+  </main>
 
   <script>
     // Initialize page functionality
@@ -1309,7 +1280,7 @@
                     <div style="font-size:24px;margin:10px 0">${getWeatherEmoji(day.weather)}</div>
                     <div>${day.avg_temp}°C</div>
                     <div style="font-size:12px;margin-top:5px">${day.weather}</div>
-                    <div style="font-size:12px;color:#b3d9ff">Rain: ${day.rain_percent}%</div>
+                    <div class="forecast-rain">Rain: ${day.rain_percent}%</div>
                   </div>
                 `;
               }).join('');

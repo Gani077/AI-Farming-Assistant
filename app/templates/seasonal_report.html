@@ -1,25 +1,11 @@
+{% from "_ui.html" import assets, navigation, page_heading %}
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Seasonal Report — Farm Task & Inventory Manager</title>
+  <title>Seasonal Reports | AI Farming Assistant</title>
   <style>
-    :root{--accent:#2f8f6a;--muted:#666}
-    *{box-sizing:border-box}
-    body{font-family:Inter, system-ui, Arial; margin:0;background:#f4f7f6; color:#0b1320}
-    header{background:linear-gradient(90deg,#ffffffcc, #eaf6f0); padding:18px 22px; display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .brand{display:flex;align-items:center;gap:12px}
-    .logo{width:46px;height:46px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
-    .container{max-width:1200px;margin:20px auto;padding:20px}
-    .card{background:white;border-radius:12px;padding:20px;box-shadow:0 6px 18px rgba(11,19,32,0.06);margin-bottom:20px}
-    .btn{background:var(--accent);color:white;padding:8px 12px;border-radius:8px;border:0;cursor:pointer;text-decoration:none;display:inline-block}
-    .btn-secondary{background:#6c757d;color:white;padding:8px 12px;border-radius:8px;border:0;cursor:pointer;text-decoration:none;display:inline-block}
-    .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
-    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-    table{width:100%;border-collapse:collapse;margin-top:12px}
-    th,td{padding:12px;border-bottom:1px solid #eef3f2;text-align:left}
-    th{background:#f8f9fa;font-weight:600}
     .stat-card{text-align:center;padding:20px;background:#f8f9fa;border-radius:8px}
     .stat-number{font-size:2em;font-weight:700;color:var(--accent);margin-bottom:8px}
     .stat-label{color:var(--muted);font-size:14px}
@@ -29,25 +15,16 @@
     .season-zaid{background:#27ae60;}
     .loading{text-align:center;padding:40px;color:var(--muted)}
     .error{background:#fee;color:#c33;padding:12px;border-radius:8px;margin-bottom:20px}
-    @media (max-width:880px){.grid-3,.grid-2{grid-template-columns:1fr} .container{padding:12px}}
   </style>
+  {{ assets() }}
 </head>
-<body>
-  <header>
-    <div class="brand">
-      <div class="logo">FM</div>
-      <div>
-        <div style="font-weight:700">Farm Task & Inventory</div>
-        <div style="color:var(--muted)">Seasonal Report Dashboard</div>
-      </div>
-    </div>
-    <div style="display:flex;gap:12px;align-items:center">
-      <a href="/dashboard" class="btn-secondary">Back to Dashboard</a>
-      <button id="downloadPdf" class="btn">📄 Download PDF Report</button>
-    </div>
-  </header>
+<body class="workspace report-page">
+  {{ navigation() }}
 
-  <div class="container">
+  <main class="container">
+    {% call page_heading('Seasonal Reports', 'Review your farm activity, inventory, and expenses over the season.') %}
+      <button id="downloadPdf" class="btn">Download PDF report</button>
+    {% endcall %}
     <div id="loading" class="loading">Loading report data...</div>
     <div id="error" class="error" style="display:none"></div>
     
@@ -140,7 +117,7 @@
         </table>
       </div>
     </div>
-  </div>
+  </main>
 
   <script>
     let reportData = null;

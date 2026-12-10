@@ -1,9 +1,10 @@
+{% from "_ui.html" import assets, navigation %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin - Product Approval</title>
+    <title>Admin Dashboard | AI Farming Assistant</title>
     <style>
         * {
             margin: 0;
@@ -13,9 +14,7 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(to bottom right, #f0fdf4, #eff6ff);
             min-height: 100vh;
-            padding: 1rem;
         }
 
         .container {
@@ -402,14 +401,16 @@
             }
         }
     </style>
+  {{ assets() }}
 </head>
-<body>
-    <div class="container">
+<body class="workspace admin-page">
+  {{ navigation() }}
+    <main class="container">
         <!-- Header -->
         <div class="header">
             <div class="header-top">
                 <div class="header-title">
-                    <h1>🛡️ Admin Dashboard</h1>
+                    <h1>Admin Dashboard</h1>
                     <p>Manage product approvals and seller verifications</p>
                 </div>
                 <div class="admin-info">
@@ -648,7 +649,7 @@
                 <!-- Action buttons will be loaded here -->
             </div>
         </div>
-    </div>
+    </main>
 
     <script>
         let products = [];
