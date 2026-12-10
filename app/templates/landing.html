@@ -13,46 +13,52 @@
   <main class="site-shell">
     <section class="home-hero">
       <div class="hero-content">
-        <h1>Plan your farm.<br><em>Grow with confidence.</em></h1>
-        <p>Organize daily work, plan crops around the weather, and keep track of what goes into every season.</p>
+        <h1>Plan and manage your farm</h1>
+        <p>Schedule fieldwork, track supplies and expenses, and use local weather to plan your crops.</p>
         <div class="hero-actions">
           {% if session.get('user_id') %}
             <a class="btn" href="{{ url_for('dashboard') }}">Open dashboard <span aria-hidden="true">→</span></a>
           {% else %}
             <a class="btn" href="{{ url_for('login') }}">Get started <span aria-hidden="true">→</span></a>
           {% endif %}
-          <a class="text-link" href="#features">Explore tools <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <img class="farm-photo" src="{{ url_for('static', filename='rice-terraces.webp') }}" alt="Green rice terraces sweeping across a hillside" width="1200" height="800" fetchpriority="high">
     </section>
 
     <section class="feature-section" id="features" aria-labelledby="feature-heading">
-      <h2 id="feature-heading">Your farm tools</h2>
+      <h2 id="feature-heading">Tools for your growing season</h2>
       <div class="feature-grid">
         <article class="feature-card">
           <span class="feature-icon" aria-hidden="true">📋</span>
-          <h3>Task Planner</h3>
-          <p>Schedule farm work, see upcoming tasks on your calendar, and send reminders.</p>
-        </article>
-        <article class="feature-card">
-          <span class="feature-icon" aria-hidden="true">📦</span>
-          <h3>Inventory & Expenses</h3>
-          <p>Track supplies and quantities, and record what you spend each season.</p>
+          <div>
+            <h3>Tasks &amp; Inventory</h3>
+            <p>Schedule farm work and keep track of seeds, supplies, and stock levels.</p>
+          </div>
         </article>
         <article class="feature-card">
           <span class="feature-icon" aria-hidden="true">🌱</span>
-          <h3>Crop Planning</h3>
-          <p>Check local forecasts, explore crop recommendations, and log field activity.</p>
+          <div>
+            <h3>Crop Planning</h3>
+            <p>Check local forecasts, explore crop recommendations, and keep a field journal.</p>
+          </div>
         </article>
         <article class="feature-card">
           <span class="feature-icon" aria-hidden="true">📄</span>
-          <h3>Seasonal Reports</h3>
-          <p>Review your tasks, stock, and expenses together, and download a PDF summary.</p>
+          <div>
+            <h3>Seasonal Reports</h3>
+            <p>Review farm activity and spending, and download a PDF summary.</p>
+          </div>
         </article>
       </div>
     </section>
-    <footer class="home-footer">AI Farming Assistant</footer>
   </main>
+  <footer class="home-footer site-shell">
+    <span>AI Farming Assistant</span>
+    <nav aria-label="Footer navigation">
+      <a href="#features">Features</a>
+      <a href="{{ url_for('dashboard' if session.get('user_id') else 'login') }}">{{ 'Dashboard' if session.get('user_id') else 'Sign in' }}</a>
+    </nav>
+  </footer>
 </body>
 </html>

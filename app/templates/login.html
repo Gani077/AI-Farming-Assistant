@@ -12,8 +12,8 @@
   {% set registering = request.endpoint == 'register' %}
   <main class="site-shell auth-layout">
     <div class="auth-box">
-      <h1>Farm workspace</h1>
-      <div class="auth-switch" aria-label="Account options">
+      <h1 id="authTitle">{{ 'Create your account' if registering else 'Sign in to your farm' }}</h1>
+      <div class="auth-switch" role="group" aria-label="Account options">
         <button type="button" id="signinTab" aria-pressed="{{ 'false' if registering else 'true' }}" aria-controls="signinForm">Sign in</button>
         <button type="button" id="signupTab" aria-pressed="{{ 'true' if registering else 'false' }}" aria-controls="signupForm">Create account</button>
       </div>
@@ -36,7 +36,6 @@
         <button class="btn" type="submit">Create account</button>
       </form>
     </div>
-    <img class="farm-photo" src="{{ url_for('static', filename='rice-terraces.webp') }}" alt="" width="1200" height="800">
   </main>
 
   <script>
@@ -48,6 +47,8 @@
     function showForm(registering) {
       signinTab.setAttribute('aria-pressed', String(!registering));
       signupTab.setAttribute('aria-pressed', String(registering));
+      document.getElementById('authTitle').textContent =
+        registering ? 'Create your account' : 'Sign in to your farm';
       signinForm.hidden = registering;
       signupForm.hidden = !registering;
       const message = document.querySelector('.flash-messages');

@@ -11,10 +11,15 @@
 {% endmacro %}
 
 {% macro navigation(public=false) %}
-<header class="site-header">
+<header class="site-header{% if public %} public-header{% endif %}">
   <div class="site-shell site-header-inner">
     {{ brand() }}
-    {% if not public %}
+    {% if public %}
+      <nav class="public-nav" aria-label="Main navigation">
+        <a href="{{ url_for('home') }}"{% if request.endpoint == 'home' %} aria-current="page"{% endif %}>Home</a>
+        <a href="{{ url_for('home') }}#features">Features</a>
+      </nav>
+    {% else %}
       <nav class="site-nav" aria-label="Farm workspace">
         {% for endpoint, label in [
           ('dashboard', 'Dashboard'), ('crop_planning_page', 'Crop Planning'),
@@ -30,7 +35,7 @@
     {% endif %}
     {% if session.get('user_id') %}
       <a class="site-account" href="{{ url_for('dashboard' if public else 'logout') }}">{{ 'Dashboard' if public else 'Sign out' }}</a>
-    {% elif request.endpoint != 'login' %}
+    {% elif request.endpoint != 'login' and (not public or request.endpoint != 'register') %}
       <a class="site-account" href="{{ url_for('login') }}">Sign in</a>
     {% endif %}
   </div>
